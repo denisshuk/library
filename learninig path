@@ -1,0 +1,104 @@
+Вот зафиксированная стратегия вашего развития как Тех-лида / Архитектора на 2026–2030 годы.
+
+Формат: **YAML** (для машиночитаемой структуры и конфига) + **Markdown** (для детального описания).
+
+```yaml
+stack_configuration:
+  role: "Tech Lead / System Architect"
+  horizon: "2026-2030"
+  
+  languages:
+    primary_core: 
+      - "PHP (Bitrix Legacy / Enterprise Logic)"
+      - "TypeScript/Bun (Microservices / Integration / AI Agents)"
+    
+    infrastructure_ops:
+      - "Go (Kubernetes / High-throughput Networking)"
+    
+    research_ai:
+      - "Python (ML Training / Data Science)"
+    
+    system_performance:
+      - "Rust (Critical Bottlenecks / Security)"
+
+  cognitive_load:
+    level: "High (8.5/10)"
+    strategy: "Strict Separation of Concerns (T-shaped profile)"
+
+  learning_path:
+    algorithms: "Python"
+    architecture_patterns: "TypeScript (General) / PHP (Enterprise)"
+    system_patterns: "Rust"
+
+```
+
+---
+
+# Детальная Стратегия Архитектуры
+
+## 1. Стек и Зоны Ответственности
+
+Четкое разделение, чтобы избежать каши в голове и проекте.
+
+| Язык | Среда (Runtime) | Роль в системе | Статус изучения |
+| --- | --- | --- | --- |
+| **PHP (8.x)** | PHP-FPM / Bitrix | **Core Domain / Write API.** Сложная бизнес-логика, транзакции, админка, работа с легаси данными. Хранитель "правды" бизнеса. | 🟢 Expert (Base) |
+| **TypeScript** | **Bun** | **Read API / Orchestration / AI.** Быстрые микросервисы, WebSockets, "клей" между AI и пользователем, фронтенд. | 🟢 Expert (Growth) |
+| **Go** | Binary / K8s | **Ops / Infra.** Операторы Kubernetes, демоны, утилиты CI/CD, простые высоконагруженные прокси. | 🟡 Intermediate |
+| **Python** | Jupyter / Cuda | **R&D / Training.** Обучение моделей, эксперименты с данными, скрипты для HuggingFace/PyTorch. | 🔴 Learning (AI focus) |
+| **Rust** | Library (.so) / Wasm | **Performance Booster.** Точечная оптимизация узких мест (криптография, сжатие, тяжелые вычисления), вызываемая из PHP/JS. | ⚫ Basic/Mid (System) |
+
+---
+
+## 2. Когнитивная Нагрузка
+
+**Общая оценка:** **8.5 / 10** (Критическая зона, требуется дисциплина).
+
+**Правила выживания:**
+
+1. **Не писать всё на всём.** Запрещено писать бизнес-логику на Go или Rust. Запрещено писать системные демоны на PHP.
+2. **Rust как плагин.** Не пытаться строить на Rust всё приложение. Использовать его только как "функцию-ускоритель", которую пишет/рефакторит AI под вашим контролем.
+3. **Переключение контекста.** Выделять блоки времени (дни/недели) под конкретный стек. Не дебажить Rust и PHP в один час.
+
+---
+
+## 3. Области Изучения (Где что качать)
+
+Эффективное распределение усилий для тренировки мозга.
+
+### 🧠 Алгоритмы и Логика (LeetCode)
+
+* **Язык:** **Python**.
+* **Почему:** Минимальный синтаксический шум, максимальная концентрация на сути алгоритма. Прямая прокачка навыков для AI/ML (работа с массивами, матрицами).
+* **Что учить:** Trees, Graphs, Dynamic Programming, Heap/PriorityQueue.
+
+### 🏛 Архитектурные Паттерны (Design Patterns)
+
+* **Язык:** **TypeScript** (осн.) и **PHP** (доп.).
+* **Почему:**
+* *TS:* Лучше всего подходит для изучения современных паттернов микросервисов, Event-Driven Architecture и функциональных паттернов.
+* *PHP:* Для закрепления классических Enterprise-паттернов (Repository, Unit of Work) в рамках монолита.
+
+
+* **Что учить:** GoF (Factory, Strategy, Observer), SOLID, Clean Architecture, Hexagonal Architecture.
+
+### ⚙️ Системные Паттерны (Memory & Concurrency)
+
+* **Язык:** **Rust**.
+* **Почему:** Единственный язык в стеке, который **заставляет** думать о том, как работает железо, память и потоки.
+* **Что учить:** RAII (Resource Management), Type State Pattern, Mutex/Arc (Thread Safety), Zero-cost Abstractions.
+
+---
+
+## 4. Бизнес-задачи (Матрица Применения)
+
+Какую технологию выбирать под входящую задачу от бизнеса.
+
+| Тип задачи | Технология (Решение) | Почему? |
+| --- | --- | --- |
+| **E-commerce:** Корзина, Чекаут, Складской учет | **PHP (Bitrix)** | Надежность транзакций, готовая админка, интеграция с 1С/CRM. Нельзя терять заказы. |
+| **Highload Read:** Каталог товаров, Поиск, Листинги | **Bun + SQL/Redis** | Чтение напрямую из БД (Direct DB Read). Скорость ответа < 20мс. PHP слишком медленный для этого. |
+| **Real-time:** Чаты, Уведомления, Статусы заказов | **Bun (WebSockets)** | JS идеально держит тысячи соединений (Event Loop). PHP для этого не предназначен. |
+| **AI Feature:** "Умный поиск", Ассистент, Анализ фото | **Python (Train) -> ONNX -> Bun (Run)** | Обучаем на Python, запускаем дешево на JS (WebGPU/CPU) или Rust. |
+| **Infrastructure:** Авто-скейлинг, Деплой, Логирование | **Go** | Стандарт индустрии (Cloud Native). Легкие бинарники, простота работы с API Docker/K8s. |
+| **Heavy Compute:** Ресайз видео, Шифрование, Парсинг больших XML | **Rust (через FFI)** | CPU-bound задачи. Вызывается из PHP/Bun как функция. Экономия железа в 10 раз. |
